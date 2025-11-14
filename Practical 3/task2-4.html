@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let bal = 10000;
+        let msg = prompt("Enter transaction type:");
+        t = msg.toLowerCase();
+        switch (t) {
+            case "withdraw":
+                let amtw = parseInt(prompt("Enter amount to withdraw: "));
+                if (amtw>bal)   {
+                    alert("Amount is greater than balance of "+bal);
+                }
+                else if(amtw<=bal)   {
+                    bal -=amtw;
+                    alert("Withdrawal successful. Updated balance: " + bal);
+                }
+                else {
+                    alert("Enter valid amount");
+                }
+                break;
+            case "deposit":
+                let amtd = parseInt(prompt("Enter amount to deposit: "));
+                if (amtd>0)   {
+                    bal += amtd;
+                    alert("Deposit successful. Updated balance: " + bal);
+                }
+                else  {
+                    alert("Enter valid amount");
+                }
+                break;
+            case "balance":
+                alert("Balance is "+bal);
+                break;
+            default:
+                alert("Invalid transaction type");
+                break;
+        }
+
+    </script>
+</body>
+</html>

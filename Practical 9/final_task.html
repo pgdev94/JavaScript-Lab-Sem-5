@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Dashboard</title>
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            transition: all 0.4s ease;
+            text-align: center;
+            padding: 20px;
+        }
+        .dark { background-color: #121212; color: white; }
+        .light { background-color: #ffffff; color: black; }
+        #controls button, #controls select, #controls input {
+            margin: 6px;
+            padding: 8px 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .dark #controls button, .dark #controls select, .dark #controls input {
+            background-color: #333;
+            color: white;
+            border-color: #555;
+        }
+        .dark textarea {
+            background-color: #222;
+            color: white;
+            border-color: #555;
+        }
+        #resetAll {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="welcomeText">Welcome!</h1>
+    
+    <div id="controls">
+        <input type="text" id="userName" placeholder="Enter your name">
+        <button id="saveUser">Save Name</button>
+        <button id="themeBtn">Switch Theme</button>
+        <select id="fontChooser">
+            <option value="small">Small</option>
+            <option value="medium" selected>Medium</option> <option value="large">Large</option>
+        </select>
+        <button id="resetAll">Reset Preferences</button>
+    </div>
+    
+    <p id="tabCounter"></p>
+    
+    <h3>Feedback</h3>
+    <textarea id="feedback" rows="5" cols="40" placeholder="Your feedback..."></textarea>
+
+<script>
+    // Define consistent keys
+    const THEME_KEY = "dashboardTheme";
+    const FONT_KEY = "dashboardFont";
+    const USER_KEY = "dashboardUser";
+    const VISIT_KEY = "visits";
+    const FEEDBACK_KEY = "feedbackText";
+
+    // --- Task 1: Theme Setup (FIXED) ---
+    function loadTheme() {
+        // Fix: Check for null, not undefined. Default to 'light'.
+        let themeNow = localStorage.getItem(THEME_KEY) || "light";
+        // Fix: Ensure only one theme class is present
+        document.body.classList.remove("light", "dark");
+        document.body.classList.add(themeNow);
+    }
+    loadTheme(); // Load on startup
+
+    document.getElementById("themeBtn").onclick = function() {
+        // Fix: Correctly toggle the theme
+        let isLight = document.body.classList.contains("light");
+        let newTheme = isLight ? "dark" : "light";
+        
+        // Fix: Use .remove/.add, not .classList = t
+        document.body.classList.remove(isLight ? "light" : "dark");
+        document.body.classList.add(newTheme);
+        
+        // Fix: Use one consistent key
+        localStorage.setItem(THEME_KEY, newTheme);
+    };
+
+    // --- Task 2: Font size (FIXED) ---
+    const fSelect = document.getElementById("fontChooser");
+    
+    fSelect.onchange = function() {
+        let f = fSelect.value;
+        document.body.style.fontSize = f;
+        // Fix: Use consistent key
+        localStorage.setItem(FONT_KEY, f);
+    };
+
+    // Fix: Load logic with the correct key
+    let storedFont = localStorage.getItem(FONT_KEY);
+    if (storedFont) {
+        document.body.style.fontSize = storedFont;
+        fSelect.value = storedFont; // Sets the dropdown to the saved value
+    }
+
+    // --- Task 3: Username (FIXED) ---
+    const welcomeText = document.getElementById("welcomeText");
+    const userNameInput = document.getElementById("userName");
+
+    // Fix: Add auto-show logic on page load
+    function loadUser() {
+        let savedUser = localStorage.getItem(USER_KEY);
+        if (savedUser) {
+            welcomeText.innerText = "Welcome, " + savedUser;
+            userNameInput.value = savedUser;
+        }
+    }
+    loadUser(); // Run on startup
+
+    // Fix: Save logic
+    document.getElementById("saveUser").onclick = function() {
+        let user = userNameInput.value;
+        // Fix: Use consistent key and setItem method
+        localStorage.setItem(USER_KEY, user);
+        // Fix: Use the local variable, no need to read from storage again
+        welcomeText.innerText = "Welcome, " + user;
+    };
+
+    // --- Task 4: Session Counter (FIXED) ---
+    // Fix: Get 0 or the stored number. Must parse as a number.
+    let count = Number(sessionStorage.getItem(VISIT_KEY)) || 0;
+    
+    // Fix: Increment *before* saving
+    let newCount = count + 1;
+    
+    // Fix: Save the new, incremented value
+    sessionStorage.setItem(VISIT_KEY, newCount);
+    
+    // Fix: Display the new, correct value
+    document.getElementById("tabCounter").innerHTML =
+        `This tab has been refreshed ${newCount} times.`;
+
+    // --- Task 5: Feedback (FIXED) ---
+    const fb = document.getElementById("feedback");
+
+    // Fix: Add load logic on startup
+    let savedFeedback = sessionStorage.getItem(FEEDBACK_KEY);
+    if (savedFeedback) {
+        // Fix: Use .value for textarea, not .innerHTML
+        fb.value = savedFeedback;
+    }
+
+    // Fix: Save logic
+    fb.addEventListener("keyup", () => {
+        // Fix: Use .value for textarea
+        sessionStorage.setItem(FEEDBACK_KEY, fb.value);
+    });
+
+    document.getElementById("resetAll").onclick = function() {
+        // 1. Clears all persistent storage
+        localStorage.clear();
+        
+        // (Note: sessionStorage is NOT cleared)
+        
+        // 2. Reloads the page
+        window.location.reload();
+    };
+</script>
+
+</body>
+</html>

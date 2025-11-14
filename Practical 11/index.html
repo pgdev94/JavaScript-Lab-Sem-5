@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Class Scheduler (Timers & Modules)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .session {
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .active {
+      background: #c8f7c5;
+      border-color: #5cb85c;
+    }
+
+    #countdown {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    #addSessionBtn {
+      margin-top: 15px;
+      padding: 8px 12px;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #addSessionBtn:hover {
+      background-color: #0056b3;
+    }
+
+    @media (max-width: 500px) {
+      body {
+        font-size: 14px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      #countdown {
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2>Class Scheduler (Timers, Dynamic UI & ES6 Modules)</h2>
+
+  <div id="sessions">
+    <div class="session" data-time="09:00">HTML Basics - 9:00 AM</div>
+    <div class="session" data-time="10:00">CSS Design - 10:00 AM</div>
+    <div class="session" data-time="11:00">JavaScript Logic - 11:00 AM</div>
+  </div>
+
+  <button id="addSessionBtn">Add Session</button>
+  <p id="countdown"></p>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    var studentName = prompt("Enter your name:");
+    if (studentName) {
+      alert("Welcome, " + studentName + "!");
+      console.log("Student Name: " + studentName);
+    }
+  </script>
+</head>
+<body class="bg">
+  <div class="portfolio-container">
+    <header>
+      <h1 id="studentNameHeading">Student Portfolio</h1>
+    </header>
+
+    <section class="about">
+      <h2>About Me</h2>
+      <p>Hello! I'm a Computer Science student passionate about coding, design, and technology.</p>
+    </section>
+
+    <section class="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML, CSS, JavaScript</li>
+        <li>Python, Java</li>
+        <li>Data Structures & Algorithms</li>
+        <li>UI/UX Design</li>
+      </ul>
+    </section>
+
+    <section class="contact">
+      <h2>Contact Information</h2>
+      <p>Email: student@example.com</p>
+      <p>LinkedIn: linkedin.com/in/student</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

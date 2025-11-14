@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gym Admission Form</title>
+<style>
+  body { font-family: Arial; margin: 20px; }
+  input, select { display: block; margin-bottom: 8px; padding: 5px; width: 250px; }
+  span { font-size: 12px; color: red; }
+  input.valid { border: 1px solid green; }
+  input.invalid { border: 1px solid red; }
+</style>
+</head>
+<body>
+<h2>FitZone Gym Admission Form</h2>
+
+<form id="gymForm" name="gymForm" novalidate>
+  <label>Full Name:</label>
+  <input type="text" id="fullname" required>
+  <span id="nameMsg"></span>
+  <br>
+  <label>Email:</label>
+  <input type="email" id="email" required>
+  <span id="emailMsg"></span>
+  <br>
+  <label>Age:</label>
+  <input type="number" id="age" min="18" max="60" required>
+  <span id="ageMsg"></span>
+  <br>
+  <label>Gender:</label>
+  <input type="radio" name="gender" value="Male">Male
+  <input type="radio" name="gender" value="Female">Female
+  <input type="radio" name="gender" value="Female">Other
+  <span id="genderMsg"></span>
+
+  <label>Membership Type:</label>
+  <select id="membership" required>
+    <option value="">--Select--</option>
+    <option>Monthly</option>
+    <option>Quarterly</option>
+    <option>Yearly</option>
+  </select>
+  <span id="memberMsg"></span>
+
+  <label>Password:</label>
+  <input type="password" id="password" required>
+  <span id="passMsg"></span>
+
+  <label>Confirm Password:</label>
+  <input type="password" id="confirm" required>
+  <span id="confirmMsg"></span>
+
+  <label>Phone:</label>
+  <input type="text" id="phone" maxlength="10" required>
+  <span id="phoneMsg"></span>
+
+  <label>Date of Birth:</label>
+  <input type="date" id="dob" required>
+  <span id="dobMsg"></span>
+
+  <label>Profile Photo:</label>
+  <input type="file" id="photo" accept=".jpg,.png" required>
+  <span id="photoMsg"></span>
+
+  <label><input type="checkbox" id="terms"> I agree to Terms & Conditions</label>
+  <span id="termsMsg"></span>
+
+  <br>
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+</form>
+
+<p id="result" style="color:green; font-weight:bold;"></p>
+
+<script>
+const form = document.forms["gymForm"];
+document.getElementById("result").innerText = "Total form elements: " + form.length;
+
+// Helper function
+function showMsg(id, msg, valid=false) {
+  const span = document.getElementById(id);
+  span.style.color = valid ? "green" : "red";
+  span.textContent = msg;
+}
+
+// Live validation
+form.fullname.oninput = () => {
+  const val = fullname.value.trim();
+  const valid = /^[A-Za-z ]{3,}$/.test(val);
+  fullname.className = valid ? "valid" : "invalid";
+  showMsg("nameMsg", valid ? "✅ Valid" : "❌ Only alphabets, min 3 chars", valid);
+};
+
+form.email.oninput = () => {
+  const valid = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email.value);
+  email.className = valid ? "valid" : "invalid";
+  showMsg("emailMsg", valid ? "✅ Valid" : "❌ Invalid email", valid);
+};
+
+form.age.oninput = () => {
+  const ageVal = +age.value;
+  const valid = ageVal >= 18 && ageVal <= 60;
+  showMsg("ageMsg", valid ? "✅ Valid" : "❌ 18–60 only", valid);
+};
+
+form.password.oninput = () => {
+  const valid = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[\W_]).{6,}$/.test(password.value);
+  showMsg("passMsg", valid ? "✅ Strong" : "❌ Must include A-Z, a-z, 0-9, special", valid);
+};
+
+form.confirm.oninput = () => {
+  const valid = confirm.value === password.value && password.value !== "";
+  showMsg("confirmMsg", valid ? "✅ Match" : "❌ Does not match", valid);
+};
+
+form.phone.oninput = () => {
+  const valid = /^\d{10}$/.test(phone.value);
+  showMsg("phoneMsg", valid ? "✅ Valid" : "❌ 10 digits only", valid);
+};
+
+form.membership.onchange = () => {
+  const valid = membership.value !== "";
+  showMsg("memberMsg", valid ? "✅ Selected" : "❌ Please select", valid);
+};
+
+form.photo.onchange = () => {
+  const file = photo.files[0];
+  if (!file) return;
+  const validType = ["image/jpeg","image/png"].includes(file.type);
+  const validSize = file.size <= 1024 * 1024;
+  showMsg("photoMsg", validType && validSize ? "✅ Valid" : "❌ JPG/PNG ≤1MB", validType && validSize);
+};
+
+form.dob.onblur = () => {
+  const dobVal = new Date(dob.value);
+  const valid = dobVal < new Date();
+  showMsg("dobMsg", valid ? "✅ Valid" : "❌ Cannot be future date", valid);
+};
+
+form.terms.onchange = () => {
+  showMsg("termsMsg", terms.checked ? "✅ Accepted" : "❌ Must accept", terms.checked);
+};
+
+// On submit
+form.onsubmit = (e) => {
+  e.preventDefault();
+  const allValid = document.querySelectorAll("input.valid").length >= 6 && membership.value && terms.checked;
+  if (allValid) {
+    document.getElementById("result").textContent = `Form submitted successfully! Welcome ${fullname.value} to FitZone Gym.`;
+    form.reset();
+  } else {
+    alert("Please fill all fields correctly!");
+  }
+};
+
+// On reset
+form.onreset = () => {
+  document.querySelectorAll("span").forEach(s => s.textContent = "");
+  document.getElementById("result").textContent = "";
+};
+</script>
+</body>
+</html>

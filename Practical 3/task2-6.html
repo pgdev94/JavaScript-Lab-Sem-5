@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function npcReaction(player) {
+            const { health, reputation, inventory, lastInteraction } = player;
+
+            const hasLegendaryItem = inventory.includes("legendary sword") || inventory.includes("magic ring");
+            
+            const isHated = reputation <= -40;
+            const isTrusted = reputation >= 30;
+            
+            const isInNeed = health < 30;
+            const justHealed = player.previousHealth < 20 && health > 80;
+            
+            const wasAggressive = lastInteraction === "attacked_npc";
+
+            if (isInNeed && isTrusted) {
+                return "NPC offers healing and support.";
+            }
+
+            if (isHated && hasLegendaryItem) {
+                return "NPC might be after the legendary item. They offer conditional help, but stay alert.";
+            }
+
+            if (justHealed && wasAggressive) {
+                return "NPC is suspicious of your sudden recovery after an attack. They refuse to help.";
+            }
+
+            return "No action taken.";
+        }
+
+        const player1 = { health: 20, previousHealth: 50, reputation: 40, inventory: [], lastInteraction: "traded" }
+        const player2 = { health: 45, previousHealth: 45, reputation: -45, inventory: ["magic ring"], lastInteraction: "ignored_npc"};
+
+        console.log(npcReaction(player1));
+        console.log(npcReaction(player2));
+    </script>
+</body>
+</html>

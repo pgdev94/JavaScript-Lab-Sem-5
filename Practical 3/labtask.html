@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        // Student object
+const student = {
+  name: "Riya",
+  rollNo: 101,
+  marks: {
+    Math: 85,
+    Science: 90,
+    English: 78,
+    History: 88,
+    Art: 92
+  }
+};
+
+// Destructure student details
+const { name, rollNo, marks } = student;
+
+// Destructure subject marks
+const { Math, Science, English, History, Art } = marks;
+
+// Calculate total and percentage
+const totalMarks = Math + Science + English + History + Art;
+const percentage = (totalMarks / 500) * 100;
+
+// Generate report card using template literals
+const reportCard = `
+Report Card for ${name} (Roll No: ${rollNo})
+-----------------------------------
+Subjects: Math: ${Math}, Science: ${Science}, English: ${English}, History: ${History}, Art: ${Art}
+Total Marks: ${totalMarks}
+Percentage: ${percentage.toFixed(1)}%
+`;
+
+// Print the report card
+console.log(reportCard);
+
+
+
+        const mixColors = (colors1, colors2) => {
+        const palette = [...colors1, ...colors2];
+
+        const [first, ...rest] = palette;
+        const [last, ..._middle] = rest.reverse(); // Reverse to get last from start
+        const middle = _middle.reverse(); // Put back original order for middle
+
+        console.log(
+            `Main colors: ${first} and ${last}. ` +
+            `Others in the palette: ${middle.join(", ") || "None"}.`
+        );
+    };
+
+    mixColors(["red", "green"], ["blue", "yellow"]);
+    mixColors(["purple"], ["orange"]);
+
+
+    // Arrow function with default parameters
+const generateGreeting = (name = "Guest", role = "Visitor", location = "Unknown") =>
+  `Hello ${name}! Your role is ${role} and you are currently in ${location}.`;
+
+// Different combinations
+console.log(generateGreeting("Riya", "Developer", "Mumbai"));
+console.log(generateGreeting("John", "Designer"));
+console.log(generateGreeting("Alice"));
+console.log(generateGreeting());
+
+
+    </script>
+</body>
+</html>

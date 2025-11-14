@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gym Admission Form</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background-color: beige;}
+        .form-group { margin: 15px 0; }
+        label { display: block; margin-bottom: 3px; }
+        input, select { padding: 5px; margin-top: 2px; }
+        .error { color: red; font-size: 12px; }
+        .success { color: green; font-size: 12px; }
+        .invalid { border: 2px solid red; }
+        .valid { border: 2px solid green; }
+        button { margin: 10px 5px 0 0; padding: 8px 15px; }
+    </style>
+</head>
+<body>
+    <h2>-------------------------------------------</h2>
+    <h2>FitZone Gym Admission Form</h2>
+    <h2>-------------------------------------------</h2>
+    <p>Total Elements: <span id="count"></span></p>
+
+    <form name="gymForm" id="gymForm" novalidate>
+        <div class="form-group">
+            <label>Full Name:</label>
+            <input type="text" id="name" required>
+            <div id="nameMsg"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="email" required>
+            <div id="emailMsg"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Age:</label>
+            <input type="number" id="age" required>
+            <div id="ageMsg"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Gender:</label>
+            <input type="radio" name="gender" value="male"> Male
+            <input type="radio" name="gender" value="female"> Female
+            <input type="radio" name="gender" value="other"> Other
+            <div id="genderMsg"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Membership:</label>
+            <select id="membership" required>
+                <option value="">Select</option>
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="yearly">Yearly</option>
+            </select>
+            <div id="membershipMsg"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="password" required>
+            <div id="passwordMsg"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password:</label>
+            <input type="password" id="confirmPassword" required>
+            <div id="confirmPasswordMsg"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Phone:</label>
+            <input type="text" id="phone" required>
+            <div id="phoneMsg"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Date of Birth:</label>
+            <input type="date" id="dob" required>
+            <div id="dobMsg"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Profile Photo:</label>
+            <input type="file" id="photo" accept=".jpg,.jpeg,.png" required>
+            <div id="photoMsg"></div>
+        </div>
+
+        <div class="form-group">
+            <input type="checkbox" id="terms" required>
+            <label style="display:inline">I agree to terms & conditions</label>
+            <div id="termsMsg"></div>
+        </div>
+    
+        <h1>-------------------------------------------</h1><br>
+        <button type="submit" id="submitBtn" disabled>Submit</button>
+        <button type="reset">Reset</button>
+    </form>
+
+    <div id="success" style="display:none; color:green; margin-top:20px;">
+        <h3>Form submitted successfully! Welcome to FitZone Gym.</h3>
+        <p>Name: <span id="prevName"></span></p>
+        <p>Email: <span id="prevEmail"></span></p>
+        <p>Membership: <span id="prevMember"></span></p>
+    </div>
+
+    <script>
+        // Access form using document.forms - shows form.length property
+        const form = document.forms["gymForm"];
+        document.getElementById("count").textContent = form.elements.length;
+
+        // Get elements using getElementById
+        const name = document.getElementById("name");
+        const email = document.getElementById("email");
+        const age = document.getElementById("age");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const phone = document.getElementById("phone");
+        const dob = document.getElementById("dob");
+        const photo = document.getElementById("photo");
+        const membership = document.getElementById("membership");
+        const terms = document.getElementById("terms");
+        const submitBtn = document.getElementById("submitBtn");
+
+        // Validation functions - names indicate what each event is validating
+        function validateName() {
+            const val = name.value.trim();
+            const msg = document.getElementById("nameMsg");
+            if (val === "") { showError(name, msg, "❌ Name required"); return false; }
+            if (val.length < 3) { showError(name, msg, "❌ Min 3 characters"); return false; }
+            if (!/^[A-Za-z\s]+$/.test(val)) { showError(name, msg, "❌ Only alphabets"); return false; }
+            showSuccess(name, msg, "✅ Valid"); return true;
+        }
+
+        function validateEmail() {
+            const val = email.value.trim();
+            const msg = document.getElementById("emailMsg");
+            if (val === "") { showError(email, msg, "❌ Email required"); return false; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { showError(email, msg, "❌ Invalid email"); return false; }
+            showSuccess(email, msg, "✅ Valid"); return true;
+        }
+
+        function validateAge() {
+            const val = age.value;
+            const msg = document.getElementById("ageMsg");
+            if (val === "") { showError(age, msg, "❌ Age required"); return false; }
+            if (isNaN(val) || val < 18 || val > 60) { showError(age, msg, "❌ Age 18-60"); return false; }
+            showSuccess(age, msg, "✅ Valid"); return true;
+        }
+
+        function validateGender() {
+            const msg = document.getElementById("genderMsg");
+            const checked = document.querySelector('input[name="gender"]:checked');
+            if (!checked) { msg.className = "error"; msg.textContent = "❌ Select gender"; return false; }
+            msg.className = "success"; msg.textContent = "✅ Valid"; return true;
+        }
+
+        function validateMembership() {
+            const msg = document.getElementById("membershipMsg");
+            if (membership.value === "") { showError(membership, msg, "❌ Select membership"); return false; }
+            showSuccess(membership, msg, "✅ Valid"); return true;
+        }
+
+        function validatePassword() {
+            const val = password.value;
+            const msg = document.getElementById("passwordMsg");
+            if (val === "") { showError(password, msg, "❌ Password required"); return false; }
+            if (val.length < 8) { showError(password, msg, "❌ Min 8 characters"); return false; }
+            if (!/[A-Z]/.test(val) || !/[a-z]/.test(val) || !/[0-9]/.test(val) || !/[!@#$%^&*]/.test(val)) {
+                showError(password, msg, "❌ Need upper, lower, number, special char"); return false;
+            }
+            showSuccess(password, msg, "✅ Strong"); return true;
+        }
+
+        function validateConfirmPassword() {
+            const val = confirmPassword.value;
+            const msg = document.getElementById("confirmPasswordMsg");
+            if (val === "") { showError(confirmPassword, msg, "❌ Confirm password"); return false; }
+            if (val !== password.value) { showError(confirmPassword, msg, "❌ Passwords don't match"); return false; }
+            showSuccess(confirmPassword, msg, "✅ Match"); return true;
+        }
+
+        function validatePhone() {
+            const val = phone.value.trim();
+            const msg = document.getElementById("phoneMsg");
+            if (val === "") { showError(phone, msg, "❌ Phone required"); return false; }
+            if (!/^\d{10}$/.test(val)) { showError(phone, msg, "❌ Must be 10 digits"); return false; }
+            showSuccess(phone, msg, "✅ Valid"); return true;
+        }
+
+        function validateDOB() {
+            const val = dob.value;
+            const msg = document.getElementById("dobMsg");
+            const today = new Date().toISOString().split('T')[0];
+            if (val === "") { showError(dob, msg, "❌ DOB required"); return false; }
+            if (val > today) { showError(dob, msg, "❌ No future date"); return false; }
+            showSuccess(dob, msg, "✅ Valid"); return true;
+        }
+
+        function validatePhoto() {
+            const file = photo.files[0];
+            const msg = document.getElementById("photoMsg");
+            if (!file) { showError(photo, msg, "❌ Photo required"); return false; }
+            if (!["image/jpeg", "image/jpg", "image/png"].includes(file.type)) {
+                showError(photo, msg, "❌ Only JPG/PNG"); return false;
+            }
+            if (file.size > 1048576) { showError(photo, msg, "❌ Max 1MB"); return false; }
+            showSuccess(photo, msg, "✅ Valid"); return true;
+        }
+
+        function validateTerms() {
+            const msg = document.getElementById("termsMsg");
+            if (!terms.checked) { msg.className = "error"; msg.textContent = "❌ Accept terms"; return false; }
+            msg.className = "success"; msg.textContent = "✅ Accepted"; return true;
+        }
+
+        function showError(el, msg, txt) { el.className = "invalid"; msg.className = "error"; msg.textContent = txt; }
+        function showSuccess(el, msg, txt) { el.className = "valid"; msg.className = "success"; msg.textContent = txt; }
+
+        // function to disable submit button till form is filled
+        function checkAll() {
+            const valid = validateName() && validateEmail() && validateAge() && validateGender() &&
+                validateMembership() && validatePassword() && validateConfirmPassword() &&
+                validatePhone() && validateDOB() && validatePhoto() && validateTerms();
+            submitBtn.disabled = !valid;
+            return valid;
+        }
+
+        // oninput events - live validation
+        name.oninput = () => { validateName(); checkAll(); };
+        email.oninput = () => { validateEmail(); checkAll(); };
+        age.oninput = () => { validateAge(); checkAll(); };
+        password.oninput = () => { validatePassword(); if(confirmPassword.value) validateConfirmPassword(); checkAll(); };
+        confirmPassword.oninput = () => { validateConfirmPassword(); checkAll(); };
+        phone.oninput = () => { validatePhone(); checkAll(); };
+
+        // onblur events - validation on focus loss
+        name.onblur = validateName;
+        email.onblur = validateEmail;
+        age.onblur = validateAge;
+
+        // onchange events - for select, radio, checkbox, file, date
+        document.querySelectorAll('input[name="gender"]').forEach(r => r.onchange = () => { validateGender(); checkAll(); });
+        membership.onchange = () => { validateMembership(); checkAll(); };
+        dob.onchange = () => { validateDOB(); checkAll(); };
+        photo.onchange = () => { validatePhoto(); checkAll(); };
+        terms.onchange = () => { validateTerms(); checkAll(); };
+
+        // oninvalid - setCustomValidity
+        [name, email, age, password, confirmPassword, phone].forEach(field => {
+            field.oninvalid = (e) => { e.preventDefault(); field.setCustomValidity("Please fill correctly"); };
+            field.oninput = () => field.setCustomValidity("");
+        });
+
+        // onsubmit - prevent default, show success
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            if (checkAll()) {
+                document.getElementById("prevName").textContent = name.value;
+                document.getElementById("prevEmail").textContent = email.value;
+                document.getElementById("prevMember").textContent = membership.options[membership.selectedIndex].text;
+                document.getElementById("success").style.display = "block";
+            }
+        };
+
+        // onreset - clear validation messages
+        form.onreset = () => {
+            document.querySelectorAll(".error, .success").forEach(el => { el.textContent = ""; el.className = ""; });
+            document.querySelectorAll("input, select").forEach(el => el.className = "");
+            document.getElementById("success").style.display = "none";
+            submitBtn.disabled = true;
+        };
+    </script>
+</body>
+</html>

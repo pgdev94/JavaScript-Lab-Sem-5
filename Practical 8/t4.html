@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Missing Form Features Demo</title>
+  <script>
+    function showFormProps() {
+      let form = document.getElementById("demoForm");
+      console.log("Action:", form.action);
+      console.log("Method:", form.method);
+      console.log("Target:", form.target);
+      console.log("Form length (elements):", form.length);
+
+      console.log("Total forms on page:", document.forms.length);
+    }
+
+    function validateEmail() {
+      let form = document.getElementById("demoForm");
+      if (!form.checkValidity()) {
+        form.reportValidity();  // browser shows built-in messages
+        return false;
+      }
+      alert("Form is valid!");
+      return true;
+    }
+
+    function changeEvent() {
+      alert("Form element changed!");
+    }
+
+    function textSelected() {
+      alert("You selected some text!");
+    }
+  </script>
+</head>
+<body onload="showFormProps()">
+
+  <form id="demoForm" action="submit.php" method="post" target="_blank" 
+        onsubmit="return validateEmail()" onreset="alert('Form reset!')" 
+        onformchange="changeEvent()">
+
+    <!-- placeholder + maxlength -->
+    Username: 
+    <input type="text" name="username" placeholder="Enter name" maxlength="10"><br><br>
+
+    <!-- disabled + readonly -->
+    Disabled Field: <input type="text" value="Can't edit" disabled><br><br>
+    Readonly Field: <input type="text" value="Only view" readonly><br><br>
+
+    <!-- required + built-in validity check -->
+    Email: <input type="email" name="email" required><br><br>
+
+    <!-- onselect event -->
+    Try selecting this text: 
+    <input type="text" value="Select me!" onselect="textSelected()"><br><br>
+
+    <!-- onwheel event -->
+    Scroll here: <input type="number" value="5" onwheel="alert('Mouse wheel used!')"><br><br>
+
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset">
+  </form>
+</body>
+</html>

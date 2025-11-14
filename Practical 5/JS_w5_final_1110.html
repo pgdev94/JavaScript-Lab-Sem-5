@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart Total Calculator</title>
+</head>
+<body>
+
+  <h2>Shopping Cart Receipt</h2>
+  <div id="receipt"></div>
+
+  <script>
+    // Cart setup
+    let cart = [
+      { id: 1, name: "Pen", price: 20, qty: 2, category: "stationery" },
+      { id: 2, name: "Mug", price: 150, qty: 1, category: "kitchen" },
+      { id: 3, name: "Notebook", price: 80, qty: 3, category: "stationery" }
+    ];
+
+    function formatMoney(value) {
+      return Number(value.toFixed(2));
+    }
+
+    // Item-level discount
+    let discountedItemTotals = cart.map(item => {
+      let subtotal = item.price * item.qty;
+      if (item.qty >= 3) {
+        subtotal -= subtotal * 0.05; // 5% off
+      }
+      return subtotal;
+    });
+
+    let itemDiscounts = cart.reduce((sum, item, i) => {
+      let subtotal = item.price * item.qty;
+      let discounted = discountedItemTotals[i];
+      return sum + (subtotal - discounted);
+    }, 0);
+
+    // Stationery discount
+    let stationeryDiscount = 0;
+    let stationeryItemsDiscounted = cart.map((item, i) => {
+      if (item.category === "stationery") {
+        return discountedItemTotals[i];
+      }
+      return 0;
+    });
+
+    let stationeryDiscountBase = stationeryItemsDiscounted.reduce((a, b) => a + b, 0);
+
+    if (stationeryDiscountBase > 200) {
+      stationeryDiscount = stationeryDiscountBase * 0.10;
+    }
+
+
+    // Subtotal and final total
+    let subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    let finalTotal = subtotal - itemDiscounts - stationeryDiscount;
+
+    // Print receipt
+    let receiptDiv = document.getElementById("receipt");
+
+    cart.forEach(item => {
+      let subtotal = item.price * item.qty;
+      let line = document.createElement("p");
+      line.textContent = `Item: ${item.name} (x${item.qty}) = ${subtotal}` + (item.qty >= 3 ? " → discount applied" : "");
+      receiptDiv.appendChild(line);
+    });
+
+    receiptDiv.innerHTML += "<hr>";
+    receiptDiv.innerHTML += `<p>Subtotal: ${subtotal}</p>`;
+    receiptDiv.innerHTML += `<p>Item Discounts: ${formatMoney(itemDiscounts)}</p>`;
+    receiptDiv.innerHTML += `<p>Stationery Discount: ${formatMoney(stationeryDiscount)}</p>`;
+    receiptDiv.innerHTML += `<p><b>Final Total: ${formatMoney(finalTotal)}</b></p>`;
+  </script>
+
+</body>
+</html>

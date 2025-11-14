@@ -1,0 +1,77 @@
+<html>
+<head>
+</head>
+<script>
+function analyzeData(input) {
+  let type = "Unknown";
+  let mutability = "Unknown";
+
+  // Null check (typeof null === 'object' so we isolate it)
+  if (input === null) {
+    type = "null";
+    mutability = "immutable";
+  }
+  // Undefined check
+  else if (input === undefined) {
+    type = "undefined";
+    mutability = "immutable";
+  }
+  // Check for primitive types using constructors
+  else if (input.constructor === String) {
+    type = "string";
+    mutability = "immutable";
+  }
+  else if (input.constructor === Number) {
+    type = "number";
+    mutability = "immutable";
+  }
+  else if (input.constructor === Boolean) {
+    type = "boolean";
+    mutability = "immutable";
+  }
+  else if (input.constructor === Symbol) {
+    type = "symbol";
+    mutability = "immutable";
+  }
+  else if (input.constructor === BigInt) {
+    type = "bigint";
+    mutability = "immutable";
+  }
+  // Check for reference types
+  else if (Array.isArray(input)) {
+    type = "array";
+    mutability = "mutable";
+  }
+  else if (input.constructor === Function) {
+    type = "function";
+    mutability = "mutable";
+  }
+  else if (input.constructor === Object) {
+    type = "object";
+    mutability = "mutable";
+  }
+
+  // Summary message
+  console.log(`Type: ${type}`);
+  console.log(`Mutability: ${mutability}`);
+  console.log(`Summary: The value is a ${mutability} ${type}.`);
+}
+        // Test cases for analyzeData
+        analyzeData("Hello World");         
+        analyzeData(123);                   
+        analyzeData(true);                  
+        analyzeData(undefined);             
+        analyzeData(null);                  
+        analyzeData(Symbol('id'));          
+        analyzeData(12345678901234567890n); 
+        analyzeData([1, 2, 3]);             
+        analyzeData({ a: 1, b: 2 });        
+        analyzeData(function() {});         
+        analyzeData(() => {});              
+        analyzeData(new Date());            
+        analyzeData(new Map());             
+
+</script>
+<body>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grading Dashboard</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .student-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .top-scorer {
+            border: 3px solid #28a745; /* Green border for the top scorer */
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+        }
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            height: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result-display {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Grading Dashboard</h1>
+        </header>
+
+        <div id="student-grid" class="student-grid">
+            <!-- Student Card 1 -->
+            <div class="student-card">
+                <form>
+                    <h2>Ravi Kumar (Roll: 116)</h2>
+                    <label>Data Structures: <span class="range-value">75</span></label>
+                    <input type="range" name="subject1" min="0" max="100" value="75">
+                    <label>Algorithms</label>
+                    <input type="number" name="subject2" placeholder="Enter marks (0-100)">
+                    <p class="error-message"></p>
+                    <label>Database Management</label>
+                    <select name="subject3" class="subject-dropdown"></select>
+                    <button type="submit">Calculate Grade</button>
+                </form>
+                <div class="result-display" style="display: none;"></div>
+            </div>
+
+            <!-- Student Card 2 -->
+            <div class="student-card">
+                <form>
+                    <h2>Prathmesh Durge (Roll: 109)</h2>
+                    <label>Operating Systems: <span class="range-value">85</span></label>
+                    <input type="range" name="subject1" min="0" max="100" value="85">
+                    <label>Computer Networks</label>
+                    <input type="number" name="subject2" placeholder="Enter marks (0-100)">
+                    <p class="error-message"></p>
+                    <label>Software Engineering</label>
+                    <select name="subject3" class="subject-dropdown"></select>
+                    <button type="submit">Calculate Grade</button>
+                </form>
+                <div class="result-display" style="display: none;"></div>
+            </div>
+
+            <!-- Student Card 3 -->
+            <div class="student-card">
+                <form>
+                    <h2>Siddhant Shende (Roll: 159)</h2>
+                    <label>Web Technologies: <span class="range-value">65</span></label>
+                    <input type="range" name="subject1" min="0" max="100" value="65">
+                    <label>Cloud Computing</label>
+                    <input type="number" name="subject2" placeholder="Enter marks (0-100)">
+                    <p class="error-message"></p>
+                    <label>Artificial Intelligence</label>
+                    <select name="subject3" class="subject-dropdown"></select>
+                    <button type="submit">Calculate Grade</button>
+                </form>
+                <div class="result-display" style="display: none;"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Developed by: Prayash Gupta</p>
+            <p id="timestamp">Completed On: 01/08/2025 11:00 PM</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const subjectMarks = [
+                { name: 'Physics', marks: 88 }, { name: 'Chemistry', marks: 92 },
+                { name: 'Biology', marks: 76 }, { name: 'History', marks: 65 },
+                { name: 'Geography', marks: 81 }, { name: 'English Lit', marks: 95 }
+            ];
+
+            document.querySelectorAll('.student-card').forEach(card => {
+                const form = card.querySelector('form');
+                const slider = form.querySelector('input[type="range"]');
+                const dropdown = form.querySelector('.subject-dropdown');
+
+                subjectMarks.forEach(subject => {
+                    const option = new Option(`${subject.name} (${subject.marks} marks)`, subject.marks);
+                    dropdown.add(option);
+                });
+                slider.addEventListener('input', () => {
+                    slider.previousElementSibling.querySelector('.range-value').textContent = slider.value;
+                });
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault(); // Stop page from reloading
+                    calculateAndDisplay(card);
+                });
+            });
+        });
+
+        function calculateAndDisplay(card) {
+            const form = card.querySelector('form');
+            const errorEl = form.querySelector('.error-message');
+            errorEl.textContent = ''; // Clear old errors
+
+            const marks1 = parseInt(form.subject1.value);
+            const marks2Input = form.subject2;
+            const marks3 = parseInt(form.subject3.value);
+            
+            if (marks2Input.value === '' || isNaN(marks2Input.value) || marks2Input.value < 0 || marks2Input.value > 100) {
+                errorEl.textContent = 'Subject 2 marks must be between 0 and 100.';
+                return; // Stop if invalid
+            }
+            const marks2 = parseInt(marks2Input.value);
+            const average = (marks1 + marks2 + marks3) / 3;
+            let grade, remark;
+            if (average >= 80) { grade = 'A'; remark = 'Excellent'; } 
+            else if (average >= 60) { grade = 'B'; remark = 'Good'; } 
+            else if (average >= 40) { grade = 'C'; remark = 'Needs Improvement'; } 
+            else { grade = 'F'; remark = 'Fail'; }
+
+            const resultDisplay = card.querySelector('.result-display');
+            resultDisplay.innerHTML = `
+                <h3>Results:</h3>
+                <p><strong>Average:</strong> ${average.toFixed(2)}</p>
+                <p><strong>Grade:</strong> ${grade}</p>
+                <p><strong>Remark:</strong> ${remark}</p>
+            `;
+            resultDisplay.style.display = 'block';
+            
+            card.dataset.average = average;
+            updateTopScorerHighlight();
+        }
+
+        function updateTopScorerHighlight() {
+            const cards = document.querySelectorAll('.student-card');
+            let topScore = -1;
+            
+            cards.forEach(card => {
+                if (card.dataset.average) {
+                    topScore = Math.max(topScore, parseFloat(card.dataset.average));
+                }
+            });
+
+            if (topScore === -1) return;
+
+            cards.forEach(card => {
+                const isTopScorer = card.dataset.average && parseFloat(card.dataset.average) === topScore;
+                card.classList.toggle('top-scorer', isTopScorer);
+            });
+        }
+    </script>
+</body>
+</html>

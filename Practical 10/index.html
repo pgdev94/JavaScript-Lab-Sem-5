@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Handling with Fetch and jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    table {
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      width: 60%;
+    }
+    th, td {
+      border: 1px solid #666;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    .highlight {
+      background-color: #c8f7c5; /* light green for marks > 90 */
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Records (Using Fetch and jQuery AJAX)</h2>
+
+  <h3>Data from Fetch() (with delay)</h3>
+  <table id="fetchTable"></table>
+
+  <h3>Data from $.getJSON()</h3>
+  <table id="jqueryTable"></table>
+
+  <script src="script.js"></script>
+</body>
+</html>

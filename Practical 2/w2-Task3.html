@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Button Click Example</title>
+</head>
+<body>
+
+  <p id="message">Waiting for click...</p>
+  <button id="myButton">Click Me</button>
+
+  <script>
+    const button = document.getElementById("myButton");
+    const paragraph = document.getElementById("message");
+
+    button.addEventListener("click", function() {
+      // Change button label
+      button.textContent = "Clicked!";
+
+      // Log to console
+      console.log("Button was clicked and label changed.");
+
+      // Change paragraph text
+      paragraph.textContent = "The button was clicked!";
+    });
+  </script>
+
+</body>
+</html>

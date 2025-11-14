@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Library Management System - Practical 4</title>
+</head>
+<body>
+  <h2>Smart Library Management System</h2>
+
+  <p>Select an option:</p>
+  <select id="menu" onchange="showInputs()">
+    <option value="">-- Choose an option --</option>
+    <option value="1">1. Compare two books</option>
+    <option value="2">2. Generate factorial-based ticket ID</option>
+    <option value="3">3. Check if note contains 'Library'</option>
+    <option value="4">4. Rare book secret shelf (closure)</option>
+    <option value="5">5. Reverse ISBN and check palindrome</option>
+    <option value="6">6. Check if book title is palindrome</option>
+    <option value="7">7. Square root of total pages read</option>
+    <option value="8">8. Check if shelf number is prime</option>
+  </select>
+
+  <div id="inputs" style="margin-top:15px;"></div>
+  <button onclick="runTask()">Run</button>
+
+  <h3>Output:</h3>
+  <div id="output" style="border:1px solid black; padding:10px; min-height:40px;"></div>
+
+  <script>
+    // Functions
+    function getThickerBook(p1, p2) {
+      return p1 > p2 ? p1 : p2;
+    }
+    const bookFactorial = function(n) {
+      if (n < 0) return "Error: Negative not allowed";
+      let fact = 1;
+      for (let i = 1; i <= n; i++) fact *= i;
+      return fact;
+    };
+    const checkLibraryNote = (note) => {
+      return note.toLowerCase().includes("library");
+    };
+    function secretShelf(password) {
+      const rareNote = "(Rare Book Note)";
+      return function(entered) {
+        return entered === password ? rareNote : "Access Denied";
+      };
+    }
+    let shelfClosure = null; // store closure between runs
+    function reverseISBN(isbn) {
+      try {
+        if (isNaN(isbn)) throw new Error("Invalid ISBN");
+        let sign = Math.sign(isbn);
+        let rev = parseInt(Math.abs(isbn).toString().split("").reverse().join(""));
+        return sign * rev;
+      } catch (e) {
+        return "Error: " + e.message;
+      }
+    }
+    function isBookIdPalindrome(id) {
+      let str = id.toString();
+      return str === str.split("").reverse().join("");
+    }
+    function isTitlePalindrome(title) {
+      let clean = title.toLowerCase().replace(/\s+/g, "");
+      return clean === clean.split("").reverse().join("");
+    }
+    function sqrtPages(pages) {
+      try {
+        if (isNaN(pages)) throw new Error("Invalid input");
+        if (pages < 0) throw new Error("Negative numbers not allowed");
+        return Math.sqrt(pages);
+      } catch (e) {
+        return "Error: " + e.message;
+      }
+    }
+    const isPrimeShelf = (num) => {
+      try {
+        if (isNaN(num) || !Number.isInteger(num)) throw new Error("Invalid input");
+        if (num < 2) return false;
+        for (let i = 2; i <= Math.sqrt(num); i++) {
+          if (num % i === 0) return false;
+        }
+        return true;
+      } catch (e) {
+        return "Error: " + e.message;
+      }
+    };
+    function showInputs() {
+      let choice = document.getElementById("menu").value;
+      let inputDiv = document.getElementById("inputs");
+      inputDiv.innerHTML = "";
+
+      switch(choice) {
+        case "1":
+          inputDiv.innerHTML = 'Book 1 pages: <input id="p1"><br>Book 2 pages: <input id="p2">';
+          break;
+        case "2":
+          inputDiv.innerHTML = 'Enter number: <input id="n">';
+          break;
+        case "3":
+          inputDiv.innerHTML = 'Enter note: <input id="note">';
+          break;
+        case "4":
+          inputDiv.innerHTML = 'Set password: <input id="pass"><br>Enter password: <input id="tryPass">';
+          break;
+        case "5":
+          inputDiv.innerHTML = 'Enter ISBN: <input id="isbn">';
+          break;
+        case "6":
+          inputDiv.innerHTML = 'Enter title: <input id="title">';
+          break;
+        case "7":
+          inputDiv.innerHTML = 'Enter total pages: <input id="pages">';
+          break;
+        case "8":
+          inputDiv.innerHTML = 'Enter shelf number: <input id="shelf">';
+          break;
+      }
+    }
+    function runTask() {
+      let choice = document.getElementById("menu").value;
+      let output = document.getElementById("output");
+      let result = "";
+
+      switch(choice) {
+        case "1":
+          let p1 = parseInt(document.getElementById("p1").value);
+          let p2 = parseInt(document.getElementById("p2").value);
+          result = "Thicker book has " + getThickerBook(p1, p2) + " pages";
+          break;
+        case "2":
+          let n = parseInt(document.getElementById("n").value);
+          result = "Ticket ID (factorial): " + bookFactorial(n);
+          break;
+        case "3":
+          let note = document.getElementById("note").value;
+          result = "Contains 'Library': " + checkLibraryNote(note);
+          break;
+        case "4":
+          let pass = document.getElementById("pass").value;
+          let tryPass = document.getElementById("tryPass").value;
+          if (!shelfClosure) shelfClosure = secretShelf(pass);
+          result = "Result: " + shelfClosure(tryPass);
+          break;
+        case "5":
+          let isbn = parseInt(document.getElementById("isbn").value);
+          let rev = reverseISBN(isbn);
+          result = "Reversed ISBN: " + rev + "<br>Palindrome: " + isBookIdPalindrome(Math.abs(isbn));
+          break;
+        case "6":
+          let title = document.getElementById("title").value;
+          result = "Is palindrome: " + isTitlePalindrome(title);
+          break;
+        case "7":
+          let pages = parseInt(document.getElementById("pages").value);
+          result = "Square root: " + sqrtPages(pages);
+          break;
+        case "8":
+          let shelfNum = parseInt(document.getElementById("shelf").value);
+          result = "Is prime: " + isPrimeShelf(shelfNum);
+          break;
+        default:
+          result = "Please select an option.";
+      }
+
+      output.innerHTML = result;
+    }
+  </script>
+</body>
+</html>

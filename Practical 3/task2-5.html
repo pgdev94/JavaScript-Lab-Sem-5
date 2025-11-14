@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function detectEmotion(sc, kw) {
+            let res = "";
+
+            if (sc === 0 && !kw) {
+                res = "Not sure how you are feeling";
+            } else if (sc >= 6) {
+                    if (kw === "tired") {
+                        res = "You're okay mate, just need to wind down";
+                    } else if (kw === "confused") {
+                        res = "What seems to trouble you today?";
+                    } else {
+                        res = "Not quite sure how you're feeling";
+                    }
+            } else if (sc <= -6) {
+                if (kw === "excited") {
+                    res = "You're excited but feel low. What's going on?";
+                } else if (kw === "tired" || kw === "confused") {
+                    res = "I'm here for you. Want to talk about what's troubling you?";
+                } else {
+                    res = "I'm sensing you're feeling pretty down. I'm here to help.";
+                }
+            } else if (sc > 0 && sc < 6) {
+                if (kw === "confused") {
+                    res = "You're doing okay, just a bit unsure. I'm here to help";
+                } else if (kw === "tired") {
+                    res = "Sounds like you're hanging in there, time to rest.";
+                } else {
+                    res = "You're in a decent mood.";
+                }
+            } else if (sc < 0 && sc > -6) {
+                if (kw === "confused") {
+                    res = "Feeling a bit lost? Let's talk this through.";
+                } else if (kw === "excited") {
+                    res = "You're low-energy but excited? Tell me more!";
+                } else {
+                    res = "Seems like you're feeling a bit off. I'm listening.";
+                }
+            } else {
+                    res = "Not quite sure how you're feeling. Let's talk it through.";
+            }
+            return res;
+        }
+
+        let sI = prompt("Enter your sentiment score (-10 to +10):");
+        let kI = prompt("Enter a keyword that describes your state (e.g., tired, excited, confused):");
+
+        let sc = parseInt(sI);
+        let key = kI.toLowerCase().trim();
+
+        if (isNaN(sc) || sc < -10 || sc > 10) {
+            alert("Invalid sentiment score. Please enter a number between -10 and 10.");
+        } else {
+            let btRes = detectEmotion(sc, key);
+            alert(btRes);
+        }
+    </script>
+</body>
+</html>

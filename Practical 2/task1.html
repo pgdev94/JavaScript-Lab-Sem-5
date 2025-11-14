@@ -1,0 +1,38 @@
+<html>
+<head>
+</head>
+<script>
+	
+const student = {
+            name: "Prayash",
+            rollNo: 110,
+            marks: {
+                math: 85,
+                science: 90,
+                english: 78,
+                history: 88,
+                art: 92
+            }
+        };
+
+        const { name, rollNo, marks } = student;
+
+        const { math, science, english, history, art } = marks;
+
+        const totalMarks = math + science + english + history + art;
+
+        const percentage = (totalMarks / 500) * 100;
+
+		const reportCard = `
+		Report Card for ${name} (Roll No: ${rollNo})
+		-----------------------------------
+		Subjects: Math: ${math}, Science: ${science}, English: ${english}, History: ${history}, Art: ${art}
+		Total Marks: ${totalMarks}
+		Percentage: ${percentage.toFixed(1)}%
+		`;
+
+        console.log(reportCard);
+</script>
+<body>
+</body>
+</html>

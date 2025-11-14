@@ -1,0 +1,25 @@
+<html>
+<head>
+</head>
+<script>
+
+    const mixColors = (colors1, colors2) => {
+        const palette = [...colors1, ...colors2];
+
+        const [first, ...rest] = palette;
+        const [last, ..._middle] = rest.reverse();
+        const middle = _middle.reverse();
+
+        console.log(
+            `Main colors: ${first} and ${last}. ` +
+            `Others in the palette: ${middle.join(", ") || "None"}.`
+        );
+	};
+
+    mixColors(["red", "green"], ["blue", "yellow"]);
+    mixColors(["purple"], ["orange"]);
+
+</script>
+<body>
+</body>
+</html>

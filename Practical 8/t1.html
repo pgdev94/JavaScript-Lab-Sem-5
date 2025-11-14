@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation - Part 1</title>
+  <script>
+    function validateForm1() {
+      let username = document.getElementById("username").value;
+      let age = document.getElementById("age").value;
+      let password = document.getElementById("password").value;
+      let email = document.getElementById("email").value;
+
+      // 1. Required
+      if (username.trim() === "") {
+        alert("Username is required");
+        return false;
+      }
+
+      // 2. Data Type (Age must be number)
+      if (isNaN(age)) {
+        alert("Age must be a number");
+        return false;
+      }
+
+      // 3. Length Validation
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters");
+        return false;
+      }
+
+      // 4. Range Validation
+      if (age < 18 || age > 60) {
+        alert("Age must be between 18 and 60");
+        return false;
+      }
+
+      // 5. Pattern / Regex for email
+      let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(pattern)) {
+        alert("Invalid email format");
+        return false;
+      }
+
+      alert("All validations passed!");
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <h3>Validation Example 1</h3>
+  <form onsubmit="return validateForm1()">
+    Username: <input type="text" id="username"><br><br>
+    Age: <input type="text" id="age"><br><br>
+    Password: <input type="password" id="password"><br><br>
+    Email: <input type="text" id="email"><br><br>
+    <input type="submit" value="Submit">
+  </form>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation - Part 3</title>
+  <script>
+    function validateForm3() {
+      let city = document.getElementById("city").value;
+      let dob = new Date(document.getElementById("dob").value);
+      let today = new Date();
+      let file = document.getElementById("resume").files[0];
+
+      // 11. Dropdown
+      if (city === "") {
+        alert("Please select a city");
+        return false;
+      }
+
+      // 12. Date Validation
+      if (dob > today) {
+        alert("Date of Birth cannot be in the future");
+        return false;
+      }
+
+      // 13. File Upload
+      if (file) {
+        if (file.size > 2 * 1024 * 1024) {
+          alert("File too large (max 2MB)");
+          return false;
+        }
+        if (!file.name.endsWith(".pdf")) {
+          alert("Only PDF allowed");
+          return false;
+        }
+      } else {
+        alert("Please upload a file");
+        return false;
+      }
+
+      alert("Form passed all checks!");
+      return true;
+    }
+
+    // 15. Real-time Validation
+    function liveValidate() {
+      let uname = document.getElementById("uname").value;
+      if (uname.length < 3) {
+        document.getElementById("error").innerText = "Must be at least 3 characters";
+      } else {
+        document.getElementById("error").innerText = "";
+      }
+    }
+  </script>
+</head>
+<body>
+  <h3>Validation Example 3</h3>
+  <form onsubmit="return validateForm3()">
+    Username (live check): <input type="text" id="uname" oninput="liveValidate()">
+    <span id="error" style="color:red"></span><br><br>
+
+    City: 
+    <select id="city">
+      <option value="">--Select--</option>
+      <option value="Delhi">Delhi</option>
+      <option value="Mumbai">Mumbai</option>
+    </select><br><br>
+
+    DOB: <input type="date" id="dob"><br><br>
+    Upload Resume: <input type="file" id="resume"><br><br>
+
+    <!-- 14. Custom Validation -->
+    Email: <input type="email" required oninvalid="this.setCustomValidity('Enter a valid email!')" 
+                  oninput="this.setCustomValidity('')"><br><br>
+
+    <input type="submit" value="Submit">
+  </form>
+</body>
+</html>
